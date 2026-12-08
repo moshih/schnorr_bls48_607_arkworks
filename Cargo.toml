@@ -1,0 +1,32 @@
+[package]
+name = "bls48_607_schnorr"
+version = "0.1.0"
+edition = "2021"
+description = "Schnorr signatures and Groth16 verification circuit over BLS48-607 and its embedded twisted Edwards curve"
+
+[dependencies]
+ark-bls48-607 = { git = "https://github.com/zk-zkh/algebra_bls48_607", features = ["std", "curve"] }
+ark-ed-on-bls48-607 = { git = "https://github.com/zk-zkh/algebra_bls48_607", features = ["std", "r1cs"] }
+ark-crypto-primitives = { version = "0.6.0", features = ["crh", "sponge", "constraints", "snark"] }
+ark-groth16 = "0.6.0"
+ark-r1cs-std = "0.6.0"
+ark-relations = "0.6.0"
+ark-ff = "0.6.0"
+ark-ec = "0.6.0"
+ark-serialize = "0.6.0"
+ark-std = "0.6.0"
+
+[patch.crates-io]
+ark-ec = { git = "https://github.com/zk-zkh/algebra_bls48_607" }
+ark-ff = { git = "https://github.com/zk-zkh/algebra_bls48_607" }
+ark-ff-asm = { git = "https://github.com/zk-zkh/algebra_bls48_607" }
+ark-poly = { git = "https://github.com/zk-zkh/algebra_bls48_607" }
+ark-serialize = { git = "https://github.com/zk-zkh/algebra_bls48_607" }
+ark-crypto-primitives = { git = "https://github.com/arkworks-rs/crypto-primitives" }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+opt-level = 3
+debug-assertions = true
